@@ -1,0 +1,31 @@
+{{define "title"}}😈 攻撃者ダッシュボード{{end}}
+{{define "content"}}
+<div class="card" style="background:#1f0a0a;color:#fecaca;border-color:#7f1d1d">
+  <h1>😈 攻撃者のダッシュボード</h1>
+  <p>XSS で被害者のブラウザから送られてきたデータが届きます。（本来は攻撃者が用意した別サーバーです）</p>
+  <p><a class="btn" href="/evil">更新</a></p>
+</div>
+<div class="card">
+  {{if .Stolen}}
+  <table>
+    <tr><th>時刻</th><th>盗んだデータ</th><th></th></tr>
+    {{range .Stolen}}
+    <tr>
+      <td>{{.Time}}</td>
+      <td><code>{{or .Data "(空: HttpOnly で読めなかった)"}}</code></td>
+      <td>
+        {{if .Data}}
+        <form method="post" action="/evil/hijack" style="margin:0">
+          <input type="hidden" name="cookie" value="{{.Data}}">
+          <button>この Cookie で成りすます</button>
+        </form>
+        {{end}}
+      </td>
+    </tr>
+    {{end}}
+  </table>
+  {{else}}
+  <p class="muted">まだ何も届いていません</p>
+  {{end}}
+</div>
+{{end}}

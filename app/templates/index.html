@@ -1,0 +1,51 @@
+{{define "content"}}
+<div class="card">
+  <h1>シス研ポータルへようこそ</h1>
+  <p>部員向けの掲示板・マイページ・サーバー管理ツールを備えた<strong>（架空の）</strong>サークル内ポータルです。</p>
+  <p class="muted">このアプリは LT 用の脆弱性デモです。右上のスイッチで「脆弱モード」と「安全モード」を切り替えて、攻撃が成功する／防がれる様子を比較できます。</p>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h2>① SQLインジェクション</h2>
+    <span class="tag">ログイン</span>
+    <p>パスワードを知らなくても部長としてログイン。</p>
+    <a class="btn" href="/login">ログイン画面へ</a>
+  </div>
+  <div class="card">
+    <h2>② SQLi（UNION）</h2>
+    <span class="tag">掲示板検索</span>
+    <p>検索ボックスから全員のパスワードを抜き出す。</p>
+    <a class="btn" href="/board">掲示板へ</a>
+  </div>
+  <div class="card">
+    <h2>③ 格納型XSS</h2>
+    <span class="tag">掲示板投稿</span>
+    <p>投稿を見ただけで Cookie が攻撃者に送られ、セッションを乗っ取られる。</p>
+    <a class="btn" href="/board">掲示板へ</a>
+  </div>
+  <div class="card">
+    <h2>④ IDOR</h2>
+    <span class="tag">マイページ</span>
+    <p>URL の数字を変えるだけで他人の秘密メモが見える。</p>
+    {{with .MyID}}<a class="btn" href="/users/{{.}}">マイページへ</a>
+    {{else}}<a class="btn" href="/login">ログインして試す</a>{{end}}
+  </div>
+  <div class="card">
+    <h2>⑤ OSコマンドインジェクション</h2>
+    <span class="tag">サーバー管理</span>
+    <p>ping ツールからサーバー上で任意のコマンドを実行。</p>
+    <a class="btn" href="/tools/ping">サーバー管理へ</a>
+  </div>
+  <div class="card">
+    <h2>デモをやり直す</h2>
+    <p class="muted">DB・盗まれた Cookie・ログイン状態を初期化します。</p>
+    <form method="post" action="/reset"><button>初期化</button></form>
+  </div>
+</div>
+
+<div class="card">
+  <h2>テスト用アカウント</h2>
+  <p>alice / alice123 &nbsp;・&nbsp; bob / bob456</p>
+</div>
+{{end}}

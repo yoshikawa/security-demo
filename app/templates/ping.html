@@ -1,0 +1,23 @@
+{{define "title"}}サーバー管理 - シス研ポータル{{end}}
+{{define "content"}}
+<div class="card">
+  <h1>サーバー管理ツール</h1>
+  <p class="muted">部室サーバーの死活監視用。ホストに ping を送ります。</p>
+  <form method="post" class="row">
+    <input type="text" name="host" value="{{.Host}}" placeholder="例: 127.0.0.1" autocomplete="off">
+    <button>ping</button>
+  </form>
+</div>
+{{with .Command}}
+<div class="card">
+  <h2>実行されたコマンド</h2>
+  <pre>$ {{.}}</pre>
+</div>
+{{end}}
+{{if .Ran}}
+<div class="card">
+  <h2>出力</h2>
+  <pre>{{.Output}}</pre>
+</div>
+{{end}}
+{{end}}

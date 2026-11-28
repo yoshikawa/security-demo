@@ -1,0 +1,12 @@
+{{define "title"}}{{.Username}} - シス研ポータル{{end}}
+{{define "content"}}
+<div class="card">
+  <h1>{{.Username}} さんのマイページ</h1>
+  <table>
+    <tr><th>ID</th><td>{{.ID}}</td></tr>
+    <tr><th>役職</th><td>{{.Role}}</td></tr>
+    <tr><th>🔐 秘密メモ</th><td>{{.Memo}}</td></tr>
+  </table>
+  <p class="muted">URL: /users/{{.ID}}</p>
+</div>
+{{end}}

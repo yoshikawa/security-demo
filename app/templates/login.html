@@ -1,0 +1,20 @@
+{{define "title"}}ログイン - シス研ポータル{{end}}
+{{define "content"}}
+<div class="card">
+  <h1>ログイン</h1>
+  {{with .Error}}<p class="error">{{.}}</p>{{end}}
+  <form method="post">
+    <label for="username">ユーザー名</label>
+    <input type="text" id="username" name="username" autocomplete="off">
+    <label for="password">パスワード</label>
+    <input type="password" id="password" name="password">
+    <p><button>ログイン</button></p>
+  </form>
+</div>
+{{with .SQL}}
+<div class="card">
+  <h2>実行された SQL</h2>
+  <pre>{{.}}</pre>
+</div>
+{{end}}
+{{end}}

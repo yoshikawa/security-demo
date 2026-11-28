@@ -1,0 +1,37 @@
+{{define "title"}}掲示板 - シス研ポータル{{end}}
+{{define "content"}}
+<div class="card">
+  <h1>部員掲示板</h1>
+  <form method="get" class="row">
+    <input type="text" name="q" value="{{.Q}}" placeholder="投稿を検索" autocomplete="off">
+    <button>検索</button>
+  </form>
+  {{with .Error}}<p class="error">{{.}}</p>{{end}}
+  {{with .SQL}}<pre>{{.}}</pre>{{end}}
+</div>
+
+<div class="card">
+  <h2>投稿する</h2>
+  <form method="post">
+    <textarea name="body" placeholder="メッセージ"></textarea>
+    <p><button>投稿</button></p>
+  </form>
+</div>
+
+<div class="card">
+  {{range .Posts}}
+    <div class="post">
+      <div class="meta">#{{.ID}} ・ {{.Author}} ・ {{.CreatedAt}}</div>
+      {{if $.Vulnerable}}
+        {{/* VULNERABLE: template.HTML 型なのでエスケープされずに HTML として出力 */}}
+        <div>{{.BodyHTML}}</div>
+      {{else}}
+        {{/* SECURE: html/template の自動エスケープに任せる */}}
+        <div>{{.Body}}</div>
+      {{end}}
+    </div>
+  {{else}}
+    <p class="muted">投稿はありません</p>
+  {{end}}
+</div>
+{{end}}
