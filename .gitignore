@@ -1,2 +1,5 @@
 *.db
 /sysken
+
+# スライドのビルド成果物
+/slides/dist/

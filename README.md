@@ -68,3 +68,20 @@ SQLとコマンドは「実際に実行された文字列」を画面に表示�
 cd app && go run .
 # ADDR=127.0.0.1:8080 などで待ち受けアドレスを変えられます
 ```
+
+## LT スライド
+
+[slides/slides.md](slides/slides.md) に [Marp](https://marp.app/) 形式の Markdown で書いています。
+
+- **VS Code でプレビュー**: 推奨拡張の「Marp for VS Code」を入れて `slides.md` を開き、プレビューを表示
+- **ビルド（Docker で Marp CLI を実行するので Node.js は不要）**
+
+```sh
+cd slides
+make html   # → dist/slides.html
+make pdf    # → dist/slides.pdf
+make pptx   # → dist/slides.pptx
+make watch  # → http://localhost:8081 でライブプレビュー
+```
+
+`slides/dist/` は `.gitignore` 済みなので、Git では Markdown だけを管理します。
