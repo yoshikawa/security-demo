@@ -29,6 +29,11 @@ style: |
   section.lead h1 { font-size: 64px; }
   section.demo { background: #111; color: #eee; text-align: center; justify-content: center; }
   section.demo h1 { color: #ffcc00; font-size: 72px; }
+  section.profile { font-size: 21px; padding: 40px 56px; }
+  section.profile h2 { margin-bottom: 8px; }
+  section.profile h3 { color: var(--accent); margin: 14px 0 4px; font-size: 24px; }
+  section.profile ul { margin: 0; }
+  section.profile li { margin: 2px 0; }
 ---
 
 <!-- _class: lead -->
@@ -39,6 +44,31 @@ style: |
 Webアプリの脆弱性 5連発デモ
 
 <span class="small">シス研 LT 会</span>
+
+---
+
+<!-- _class: profile -->
+
+![bg left:30% fit](avatar.jpg)
+
+## 自己紹介
+
+### 経歴
+
+- **2016** 愛知工業大学 入学。モバイルネットワークを研究
+- **2019** 研究室で独自のオーバーレイ・ネットワークプロトコルの開発に携わる
+  - ネットワークの構築・運用、データベースやサービスの開発
+- **2020** 同大学 大学院 入学。モバイルネットワークの研究を継続
+- **2020** 楽天・サイバーエージェント・マネーフォワード・Sansan・ZOZO NEXT のインターンに参加
+  - サーバサイドからインフラまで学ぶ
+
+### 専門分野
+
+モバイルネットワーク / オーバーレイ・ネットワーク / 通信プロトコル
+
+### いま
+
+どこかの東京の IT 企業で働いてます 🏢
 
 ---
 

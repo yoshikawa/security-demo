@@ -1,5 +1,5 @@
 # Marp CLI を Docker で実行する（Node.js 不要）
-MARP := docker run --rm --init -v "$(CURDIR)":/home/marp/app -e LANG=ja_JP.UTF-8 marpteam/marp-cli:v4.1.2
+MARP := docker run --rm --init -v "$(CURDIR)":/home/marp/app -e LANG=ja_JP.UTF-8 marpteam/marp-cli:v4.5.1
 
 .PHONY: html pdf pptx watch clean
 
@@ -14,7 +14,7 @@ pptx: ## slides.pptx を生成
 
 watch: ## http://localhost:8081 でプレビュー（保存すると自動リロード）
 	docker run --rm --init -it -v "$(CURDIR)":/home/marp/app -p 127.0.0.1:8081:8080 -p 127.0.0.1:37717:37717 \
-		-e LANG=ja_JP.UTF-8 marpteam/marp-cli:v4.1.2 -s .
+		-e LANG=ja_JP.UTF-8 marpteam/marp-cli:v4.5.1 -s .
 
 clean:
 	rm -rf dist
